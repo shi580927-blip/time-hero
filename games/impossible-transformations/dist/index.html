@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru"><head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#392142"><meta name="description" content="Смешивай вещи, открывай невозможное. Чайниковоз и ещё 15 забавных изобретений ждут в твоей мастерской.">
+  <title>Невозможные превращения — Mintyberries Games</title>
+  <link rel="icon" href="./assets/icon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./assets/workshop.webp"><link rel="preload" as="image" href="./assets/ingredients.webp"><link rel="preload" as="image" href="./assets/creations.webp">
+</head><body>
+  <main id="game" aria-label="Невозможные превращения — мастерская">
+    <div class="backdrop" aria-hidden="true"></div><canvas id="effects" aria-hidden="true"></canvas>
+    <header class="topbar">
+      <button id="menu-open" class="round-button" aria-label="Открыть меню"></button>
+      <div class="brand"><small>MINTYBERRIES GAMES</small><h1>Невозможные<br><span>превращения</span></h1></div>
+      <button id="collection-open" class="collection-counter" aria-label="Открыть коллекцию"><span class="counter-icon">✧</span><span><b id="count">0</b><em> / 16</em><small>открытий</small></span></button>
+      <button id="sound-toggle" class="round-button" aria-label="Выключить звук"></button><button id="fullscreen" class="round-button" aria-label="Полный экран"></button>
+    </header>
+    <aside class="goal-card"><span class="goal-star">✧</span><div><small id="goal-label">ПЕРВОЕ ОТКРЫТИЕ</small><span id="goal-text">Чайник + паровоз. А вдруг?</span></div><button id="hint" class="help-button" aria-label="Подсказка к открытию">?</button></aside>
+    <section id="stage" aria-label="Установка превращений">
+      <div class="machine-ring" aria-hidden="true"></div>
+      <div id="empty-stage"><span>А что, если…</span><small>добавить две вещи?</small><div class="idle-spark">✦</div></div>
+      <button id="creation" class="creation" aria-label="Оживить изобретение" hidden><span id="creation-sprite"></span><i class="steam-puff puff-one"></i><i class="steam-puff puff-two"></i><i class="steam-puff puff-three"></i></button>
+      <div id="reveal-label" hidden><small id="reveal-kicker">НОВОЕ ОТКРЫТИЕ!</small><h2 id="creation-name"></h2><p id="creation-line"></p></div>
+      <div id="result-actions" hidden><button id="use-creation" class="small-button">Взять в опыт</button><button id="favorite" class="heart-button" aria-label="В избранное">♡</button></div>
+      <button id="slot-0" class="ingredient-slot" aria-label="Левый ингредиент, пусто"></button><button id="slot-1" class="ingredient-slot" aria-label="Правый ингредиент, пусто"></button>
+    </section>
+    <div class="action-bar"><button id="clear" class="text-action">Очистить</button><button id="mix" class="mix-button" disabled>Добавь две вещи</button><span id="pair-status">Нажми на предмет или перетащи его</span></div>
+    <section class="inventory" aria-label="Полка ингредиентов">
+      <div class="inventory-bar"><div class="filters" role="group" aria-label="Фильтр полки"><button data-filter="all" class="filter active" aria-pressed="true">Все</button><button data-filter="things" class="filter" aria-pressed="false">Вещи</button><button data-filter="nature" class="filter" aria-pressed="false">Природа</button><button data-filter="creations" class="filter" aria-pressed="false">Находки <b id="found-badge">0</b></button></div><div class="shelf-controls"><button id="shelf-prev" class="shelf-nav" aria-label="Предыдущие предметы">‹</button><span id="page-status">1 / 1</span><button id="shelf-next" class="shelf-nav" aria-label="Следующие предметы">›</button></div></div>
+      <div id="shelf" class="shelf"></div>
+    </section>
+    <div id="toast" role="status" aria-live="polite"></div><div id="drag-ghost" hidden aria-hidden="true"></div><div id="flash" aria-hidden="true"></div>
+    <div id="modal" class="modal" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"></section></div>
+    <div id="save-note" aria-live="polite"></div>
+  </main>
+  <aside class="portrait-tip"><b>Мастерская любит широкий экран</b><span>Поверни телефон горизонтально.<br>Так предметы будут крупнее.</span><button id="portrait-dismiss">Открыть меню</button></aside>
+  <noscript>Для игры необходимо включить JavaScript.</noscript><script type="module" src="./app.js"></script>
+</body></html>
