@@ -14,7 +14,7 @@ export const RECIPES = [
   ['moon-clock','Лунобудильник',['moon','clock'],'sleep','Будит только тех, кто выспался.','Ночное светило и очень утренний предмет.'],
   ['book-fish','Рыбопись',['book','fish'],'swim','Каждая страница — новый заплыв.','Кто-то плавает между страницами.'],
   ['key-light','Ключ к озарению',['bulb','key'],'glow','Нашёл идею? Теперь её можно открыть.','Один открывает дверь, другая зажигает идею.'],
-  ['sky-train','Облакочайный экспресс',['teapot-train','cloud'],'fly','Следующая остановка — где-то над радугой.','Готовому чайниковозу не хватает неба.'],
+  ['sky-train','Облакочайный экспресс',['teapot','train','cloud'],'fly','Следующая остановка — где-то над радугой.','Чайник, паровоз и немножко облака.'],
   ['moon-cactus','Лунный садовник',['cactus','moon'],'bloom','На Луне тоже кто-то забыл полить цветы.','Зелёный колючий сад на ночном светиле.'],
   ['cloud-pot','Чайная погода',['teapot','cloud'],'steam','Прогноз: небольшой чай с облачностью.','Пусть облако заглянет на чай.'],
   ['book-clock','Времятом',['book','clock'],'wobble','«Ещё одну главу» — и уже утро.','Книга знает, куда исчезают часы.'],
@@ -23,10 +23,23 @@ export const RECIPES = [
   ['clock-key','Заводной отмычник',['key','clock'],'wobble','Открывает дверь ровно вовремя.','У этого ключа время — на ручке.'],
   ['cactus-light','Колючее озарение',['cactus','bulb'],'glow','Расцвела идея. Руками не трогать!','Колючему растению нужна очень яркая мысль.'],
   ['dream-book','Сонная энциклопедия',['book','cloud'],'fly','Там, где закончилась страница, начинается сон.','Что получится, если книга окажется на облаке?'],
-  ['moon-express','Полуночный экспресс',['sky-train','moon'],'choo','Билеты проверяет Большая Медведица.','Небесный экспресс готов отправиться к Луне.']
+  ['moon-express','Полуночный экспресс',['teapot','train','cloud','moon'],'choo','Билеты проверяет Большая Медведица.','Чайник, паровоз, облако и Луна.']
 ].map(([id,name,pair,act,line,hint],index)=>({id,name,pair,act,line,hint,index,category:'creations',atlas:'creations'}));
 
-export const ITEMS=Object.fromEntries([...BASE,...RECIPES].map(item=>[item.id,item]));
+const FIXED_ITEMS=Object.fromEntries([...BASE,...RECIPES].map(item=>[item.id,item]));
+const BODY_ORDER=['teapot','train','cactus','fish','book','clock','umbrella','sock','bulb','key','moon','cloud'];
+const PREFIX={teapot:'Чайно',train:'Паро',cloud:'Облако',umbrella:'Зонто',sock:'Носко',cactus:'Какту',clock:'Тик',moon:'Луно',book:'Книго',fish:'Рыбо',bulb:'Свето',key:'Ключе'};
+const BODY_NAME={teapot:'чайник',train:'паровоз',cloud:'облачко',umbrella:'зонт',sock:'носок',cactus:'кактус',clock:'будильник',moon:'луна',book:'книга',fish:'рыбка',bulb:'лампа',key:'ключик'};
+export function blendItem(id){
+  if(typeof id!=='string'||!id.startsWith('blend:'))return null;
+  const pair=id.slice(6).split('~');
+  if(pair.length<2||pair.length>4||new Set(pair).size!==pair.length||!pair.every(key=>BASE.some(i=>i.id===key)))return null;
+  if(id!==`blend:${[...pair].sort().join('~')}`)return null;
+  const body=BODY_ORDER.find(key=>pair.includes(key)),parts=[body,...pair.filter(key=>key!==body)];
+  const name=PREFIX[parts[1]]+BODY_NAME[body];
+  return {id,name,pair,parts,body,hybrid:true,category:'creations',act:pair.includes('train')?'choo':pair.includes('fish')?'swim':pair.includes('cloud')?'fly':'bounce',line:'Вот это смесь! Нажми на неё — она оживёт.'};
+}
+export const ITEMS=new Proxy(FIXED_ITEMS,{get(target,key){return Object.hasOwn(target,key)?target[key]:blendItem(key);}});
 export const pairKey=pair=>[...pair].sort().join('|');
 export const RECIPE_MAP=new Map(RECIPES.map(recipe=>[pairKey(recipe.pair),recipe]));
 export function localDay(date=new Date()){

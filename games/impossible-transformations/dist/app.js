@@ -5,7 +5,7 @@ import {createPlatform} from './platform.js';
 const $=s=>document.querySelector(s);
 const platform=await createPlatform(),stored=await platform.load(),game=new Workshop(stored);
 const root=$('#game'),modal=$('#modal'),dialog=$('#dialog');
-let filter='all',page=0,columns=8,result=game.save.lastResult,opened=false,screen='game',returnTo='game';
+let filter='all',page=0,columns=6,result=game.save.lastResult,opened=false,screen='game',returnTo='game';
 let lastFocus=null,audio=null,elapsed=0,lastFrame=performance.now(),particles=[],drag=null,suppressClick=false;
 let toastTimer,actTimer,search='',favoritesOnly=false,newItems=new Set();
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -14,6 +14,7 @@ const icon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 $('#menu-open').innerHTML=icon('menu');$('#fullscreen').innerHTML=icon('full');
 function sprite(id,htmlId=''){
   const i=ITEMS[id],rows=i.atlas?4:3;
+  if(i.hybrid)return `<span ${htmlId?`id="${htmlId}"`:''} class="hybrid-art" data-body="${i.body}" aria-hidden="true"><span class="hybrid-body">${sprite(i.body)}</span>${i.parts.slice(1).map((part,n)=>`<span class="hybrid-part part-${n+1}" data-part="${part}">${sprite(part)}</span>`).join('')}<span class="hybrid-face"><i></i><i></i><b></b></span></span>`;
   return `<span ${htmlId?`id="${htmlId}"`:''} class="sprite ${i.atlas?'result':''}" style="--sx:${i.index%4/3*100}%;--sy:${Math.floor(i.index/4)/(rows-1)*100}%" aria-hidden="true"></span>`;
 }
 const motion=()=>game.save.settings.motion&&!reduced;
@@ -29,7 +30,7 @@ function sound(freq=523,duration=.2){
 }
 function chime(){[392,523,659,784].forEach((f,i)=>setTimeout(()=>sound(f,.6),i*110));}
 async function save(){const ok=await platform.save(game.save);$('#save-note').textContent=ok?'':'Сохранение недоступно: прогресс останется только до перезагрузки.';}
-function toast(text,ms=3800){$('#toast').textContent=text;$('#toast').classList.add('visible');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('#toast').classList.remove('visible'),ms);}
+function toast(text){$('#pair-status').textContent=text;}
 function burst(count=50,type='stars'){
   if(!motion())return;
   for(let i=0;i<count;i++)particles.push({x:.5,y:.36,vx:(Math.random()-.5)*.4,vy:(Math.random()-.75)*.45,life:1.2+Math.random(),r:2+Math.random()*3,type,color:['#ffe6a0','#b6f3d9','#e9bfff','#fff5d5'][i%4]});
@@ -43,34 +44,36 @@ function shelf(){
   const list=game.available.filter(id=>filter==='all'||ITEMS[id].category===filter),pages=Math.max(1,Math.ceil(list.length/columns));
   page=Math.min(page,pages-1);$('#page-status').textContent=`${page+1} / ${pages}`;$('#shelf-prev').disabled=page===0;$('#shelf-next').disabled=page===pages-1;
   $('#shelf').style.setProperty('--columns',columns);
-  $('#shelf').innerHTML=list.length?list.slice(page*columns,(page+1)*columns).map(id=>`<button class="item-card ${game.slots.includes(id)?'selected':''}" data-item="${id}" aria-label="Добавить: ${ITEMS[id].name}" aria-pressed="${game.slots.includes(id)}" ${game.busy?'disabled':''}>${newItems.has(id)?'<i class="new-mark" aria-label="Новый предмет">✦</i>':''}${sprite(id)}<span>${ITEMS[id].name}</span></button>`).join(''):'<span class="empty-shelf">Здесь появятся твои находки. Попробуй смешать две вещи.</span>';
+  $('#shelf').innerHTML=list.length?list.slice(page*columns,(page+1)*columns).map(id=>`<button class="item-card ${game.slots.includes(id)?'selected':''}" data-item="${id}" aria-label="${game.slots.includes(id)?'Убрать':'Добавить'}: ${ITEMS[id].name}" aria-pressed="${game.slots.includes(id)}" ${game.busy?'disabled':''}>${sprite(id)}<span>${ITEMS[id].name}</span></button>`).join(''):'<span class="empty-shelf">На этой полке пока пусто.</span>';
 }
 function slots(){
   game.slots.forEach((id,n)=>{
-    const el=$(`#slot-${n}`);el.disabled=game.busy;el.classList.toggle('filled',Boolean(id));
+    const el=$(`#slot-${n}`);el.disabled=game.busy;el.hidden=!id;el.classList.toggle('filled',Boolean(id));
+    el.style.setProperty('--pull',`${((game.selected.length-1)/2-game.selected.indexOf(id))*100}%`);
     el.innerHTML=id?`${sprite(id)}<span class="slot-name">${ITEMS[id].name}</span><span class="slot-remove" aria-hidden="true">×</span>`:`<span class="slot-plus">+</span><span class="slot-name">${n?'Вторая вещь':'Первая вещь'}</span>`;
-    el.setAttribute('aria-label',id?`${n?'Правый':'Левый'} ингредиент: ${ITEMS[id].name}. Нажми, чтобы убрать`:`${n?'Правый':'Левый'} ингредиент, пусто`);
+    el.setAttribute('aria-label',id?`${ITEMS[id].name} в аппарате. Нажми, чтобы убрать`:'Пусто');
   });
   $('#mix').disabled=!game.ready;$('#clear').disabled=game.busy||game.slots.every(id=>!id);
-  $('#mix').textContent=game.busy?'Сейчас что-то будет…':game.ready?'Превратить!':game.slots.some(Boolean)?'Добавь ещё одну вещь':'Добавь две вещи';
-  $('#pair-status').textContent=game.alreadyTried?'Эту пару ты уже пробовал. Можно повторить.':game.ready?'Две обычные вещи. Одно невозможное чудо.':'Нажми на предмет или перетащи его';
+  const n=game.selected.length;root.classList.toggle('has-ingredients',n>0);
+  $('#mix').textContent=game.busy?'Смешиваем…':game.ready?'Превратить!':n?'Добавь ещё вещь':'Добавь вещи';
+  $('#pair-status').textContent=game.busy?'Сейчас появится твоё чудо!':n===4?'Четыре вещи готовы. Нажимай «Превратить!»':n>=2?'Можно смешать сейчас или добавить ещё.':n===1?'Добавь ещё 1–3 вещи. Подойдёт любая!':'Выбери любые 2–4 разные вещи.';
 }
 function goal(){
-  const n=game.save.discovered.length,next=game.suggestion;$('#count').textContent=n;$('#found-badge').textContent=n;
-  $('#goal-label').textContent=n===0?'ПЕРВОЕ ОТКРЫТИЕ':n===16?'МАСТЕРСКАЯ НЕВОЗМОЖНОГО':`${n} ИЗ 16 · ЕЩЁ ОДНА ИДЕЯ`;
-  $('#goal-text').textContent=n===0?'Чайник + паровоз. А вдруг?':next?next.hint:'Все чудеса найдены. Оживляй любимые!';
+  $('#count').textContent=game.save.discovered.length;
 }
 function creation(){
-  const item=ITEMS[result];$('#empty-stage').hidden=Boolean(item);
+  const item=ITEMS[result];$('#empty-stage').hidden=Boolean(item)||game.selected.length>0;
   for(const id of ['creation','reveal-label','result-actions'])$('#'+id).hidden=!item;
   if(!item)return;
   $('#creation-sprite').outerHTML=sprite(result,'creation-sprite');$('#creation').dataset.act=item.act;
   $('#creation').setAttribute('aria-label',`Оживить: ${item.name}`);$('#creation-name').textContent=item.name;$('#creation-line').textContent=item.line;
+  $('#use-creation').textContent='Ещё смесь';
   const fav=game.save.favorites.includes(result);$('#favorite').textContent=fav?'♥':'♡';$('#favorite').setAttribute('aria-label',fav?'Убрать из избранного':'В избранное');
 }
 function render(){settingsUI();goal();slots();shelf();creation();}
 function choose(id,n){
-  if(opened||!game.select(id,n))return;
+  if(opened)return;
+  if(!game.select(id,n)){if(!game.busy)toast('В аппарате уже 4 вещи. Нажми на одну, чтобы убрать.');return;}
   result=null;newItems.delete(id);render();sound(420+ITEMS[id].index*24,.16);
 }
 function perform(){
@@ -86,11 +89,8 @@ function finish(){
     render();$('#reveal-kicker').textContent=outcome.isNew?'НОВОЕ ОТКРЫТИЕ!':'ЗНАКОМОЕ ЧУДО';
     root.classList.remove('reveal');void root.offsetWidth;root.classList.add('reveal');
     $('#flash').classList.remove('burst');void $('#flash').offsetWidth;$('#flash').classList.add('burst');
-    burst(outcome.isNew?85:35);chime();perform();const messages=[];
-    if(outcome.unlocked.length)messages.push(`На полке новые вещи: ${outcome.unlocked.map(id=>ITEMS[id].name).join(', ')}!`);
-    if(outcome.orderComplete)messages.push('Заказ дня выполнен. Чудо доставлено!');
-    if(game.save.discovered.length===16)messages.push('Все 16 чудес найдены!');
-    toast(messages.join(' ')||'Нажми на находку — у неё есть своя выходка.',5500);platform.score(game.save.discovered.length);
+    burst(outcome.isNew?65:25);chime();perform();
+    toast('Нажми на чудо — оно оживёт. Или собери новую смесь.');platform.score(game.save.discovered.length);
   }else if(outcome.kind==='fizzle'){
     result=null;render();$('#empty-stage').innerHTML='<span>Пых!</span><small>Пока только волшебный пар.</small><div class="idle-spark">☁</div>';burst(22,'puff');sound(180,.4);
     toast(outcome.repeat?'Эта пара уже пыхтела. На полке есть другие идеи.':'Эта пара пока не превращается. Попробуем другую?');
@@ -99,8 +99,8 @@ function finish(){
 }
 $('#mix').onclick=mix;$('#creation').onclick=perform;
 $('#clear').onclick=()=>{if(game.clear()){slots();shelf();sound(330);}};
-for(let n=0;n<2;n++)$(`#slot-${n}`).onclick=()=>{if(game.slots[n]){game.remove(n);slots();shelf();}else toast('Выбери вещь на полке внизу.');};
-$('#use-creation').onclick=()=>{if(result)choose(result);};
+for(let n=0;n<4;n++)$(`#slot-${n}`).onclick=()=>{game.remove(n);render();};
+$('#use-creation').onclick=()=>{if(game.busy)return;result=null;game.clear();render();};
 $('#favorite').onclick=()=>{if(game.favorite(result)){creation();save();}};
 $('#shelf-prev').onclick=()=>{page=Math.max(0,page-1);shelf();};$('#shelf-next').onclick=()=>{page++;shelf();};
 for(const button of document.querySelectorAll('[data-filter]'))button.onclick=()=>{
@@ -144,9 +144,9 @@ function heading(title,back=false){return `<div class="dialog-header"><h2 id="di
 function back(){dialog.querySelector('[data-back]').onclick=()=>returnTo==='menu'?menu():closeDialog();}
 function prepare(recipe){closeDialog();if(game.busy){toast('Сначала дождись текущего превращения.');return;}game.clear();recipe.pair.forEach(id=>game.select(id));result=null;render();toast('Пара готова. Нажми «Превратить!»');}
 function menu(){
-  screen='menu';open(`${heading('Мастерская чудес')}<p class="dialog-kicker">ТВОИ ОТКРЫТИЯ СОХРАНЕНЫ</p><nav class="menu-list" aria-label="Главное меню"><button id="resume">${icon('play')}Продолжить</button><button id="m-collection">${icon('book')}Моя коллекция · ${game.save.discovered.length}/16</button><button id="m-recipes">${icon('book')}Книга рецептов</button><button id="m-daily">${icon('heart')}Заказ дня ${game.save.daily.done?'· готово':''}</button><button id="m-settings">${icon('gear')}Настройки</button><button id="m-help">${icon('help')}Как играть</button></nav><p class="menu-foot">Ничего не расходуется. Ошибаться можно.<br>Прогресс — на этом устройстве.</p>`,'menu');
+  screen='menu';open(`${heading('Мастерская чудес')}<nav class="menu-list" aria-label="Главное меню"><button id="resume">${icon('play')}Продолжить</button><button id="m-collection">${icon('book')}Мои чудеса · ${game.save.discovered.length}</button><button id="m-settings">${icon('gear')}Настройки</button><button id="m-help">${icon('help')}Как играть</button></nav><p class="menu-foot">Добавляй любые 2–4 разные вещи.<br>Каждая смесь получится!</p>`,'menu');
   $('#resume').onclick=closeDialog;
-  for(const [id,fn] of Object.entries({'m-collection':collection,'m-recipes':recipes,'m-daily':daily,'m-settings':settings,'m-help':help}))$('#'+id).onclick=()=>{returnTo='menu';fn();};
+  for(const [id,fn] of Object.entries({'m-collection':collection,'m-settings':settings,'m-help':help}))$('#'+id).onclick=()=>{returnTo='menu';fn();};
 }
 function welcome(){
   screen='welcome';open(`<span class="welcome-icon">✦</span><p class="dialog-kicker">MINTYBERRIES GAMES</p><h2 id="dialog-title" class="welcome-title">А что, если<br>соединить…</h2><p class="dialog-copy">Две обычные вещи.<br>Одно совершенно невозможное чудо.</p><div class="welcome-steps"><span>Выбери две вещи</span><span>Преврати</span><span>Удивись</span></div><button id="enter" class="primary">Открыть мастерскую</button><p class="welcome-foot">Нажимай или перетаскивай · Без спешки и штрафов</p>`,'narrow');$('#enter').onclick=()=>{closeDialog();sound(523,.3);};
@@ -157,17 +157,17 @@ function hint(){
   $('#show-pair').onclick=()=>prepare(next);$('#try-myself').onclick=closeDialog;
 }
 function collection(){
-  screen='collection';open(`${heading(`Моя коллекция · ${game.save.discovered.length}/16`,true)}<div class="collection-toolbar"><input id="search" type="search" placeholder="Найти открытие…" aria-label="Поиск по коллекции"><button id="fav-only" aria-pressed="${favoritesOnly}" class="${favoritesOnly?'active':''}">♡ Избранное</button><button id="book-open">Книга рецептов</button></div><div id="collection-grid" class="collection-grid"></div>`);
+  screen='collection';open(`${heading(`Мои чудеса · ${game.save.discovered.length}`,true)}<div class="collection-toolbar"><input id="search" type="search" placeholder="Название или ингредиент…" aria-label="Поиск по коллекции"><button id="fav-only" aria-pressed="${favoritesOnly}" class="${favoritesOnly?'active':''}">♡ Любимые</button><button id="book-open">Мои смеси</button></div><div id="collection-grid" class="collection-grid"></div>`);
   back();$('#search').value=search;$('#search').oninput=e=>{search=e.target.value;collectionCards();};
   $('#fav-only').onclick=()=>{favoritesOnly=!favoritesOnly;$('#fav-only').classList.toggle('active',favoritesOnly);$('#fav-only').setAttribute('aria-pressed',String(favoritesOnly));collectionCards();};$('#book-open').onclick=recipes;collectionCards();
 }
 function collectionCards(){
   const query=search.trim().toLocaleLowerCase('ru');
-  const list=RECIPES.filter(r=>(!query||game.save.discovered.includes(r.id)&&r.name.toLocaleLowerCase('ru').includes(query))&&(!favoritesOnly||game.save.favorites.includes(r.id)));
+  const list=[...game.save.discovered].reverse().map(id=>ITEMS[id]).filter(r=>(!query||`${r.name} ${r.pair.map(id=>ITEMS[id].name).join(' ')}`.toLocaleLowerCase('ru').includes(query))&&(!favoritesOnly||game.save.favorites.includes(r.id)));
   $('#collection-grid').innerHTML=list.length?list.map(r=>{
     const known=game.save.discovered.includes(r.id),available=r.pair.every(id=>game.available.includes(id));
     return `<button class="collection-card ${known?'':'locked'}" data-discovery="${r.id}" aria-label="${known?r.name:'Неоткрытое чудо, показать подсказку'}">${known?sprite(r.id):'<span class="mystery">?</span>'}${game.save.favorites.includes(r.id)?'<span class="heart-tag">♥</span>':''}<span>${known?r.name:'Ещё одно чудо'}</span><small>${known?'Нажми, чтобы оживить':available?'Уже можно найти':'Сначала найди другие'}</small></button>`;
-  }).join(''):'<p class="dialog-copy">Пока ничего не нашлось. Добавляй любимые находки сердечком.</p>';
+  }).join(''):'<p class="dialog-copy">Здесь будут твои чудеса. Смешай любые 2–4 вещи!</p>';
   for(const el of dialog.querySelectorAll('[data-discovery]'))el.onclick=()=>{
     const id=el.dataset.discovery;
     if(game.busy){toast('Сначала закончим текущее превращение.');return;}
@@ -176,7 +176,7 @@ function collectionCards(){
   };
 }
 function recipes(){
-  screen='recipes';open(`${heading('Книга рецептов',true)}<p class="tiny-note">Знакомую пару можно подготовить одним нажатием. В закрытых рецептах — только намёки.</p>${RECIPES.map(r=>{
+  screen='recipes';open(`${heading('Мои смеси',true)}<p class="tiny-note">Любую свою смесь можно приготовить снова.</p>${[...game.save.discovered].reverse().map(id=>ITEMS[id]).map(r=>{
     const known=game.save.discovered.includes(r.id),available=r.pair.every(id=>game.available.includes(id));
     return `<article class="recipe-row">${known?sprite(r.id):'<span class="mystery" style="height:auto;width:5cqw;font-size:28px;min-height:44px">?</span>'}<div><strong>${known?r.name:'Неоткрытое чудо'}</strong><small>${known?r.pair.map(id=>ITEMS[id].name).join(' + '):available?r.hint:'Сначала открой больше чудес'}</small></div>${available?`<button data-recipe="${r.id}">${known?'Повторить':'Пара'}</button>`:''}</article>`;
   }).join('')}`);back();for(const el of dialog.querySelectorAll('[data-recipe]'))el.onclick=()=>prepare(ITEMS[el.dataset.recipe]);
@@ -190,7 +190,7 @@ function settings(){
   }
 }
 function help(){
-  screen='help';open(`${heading('Попробуй. Удивись. Повтори.',true)}<ol class="help-steps"><li>Нажми на две вещи внизу — они попадут в установку. Можно и перетащить их в круглые ячейки.</li><li>Нажми «Превратить!». Ничего не расходуется, находка остаётся в коллекции.</li><li>Нажми на результат — он оживёт. Некоторые находки можно смешивать дальше!</li></ol><p class="tiny-note">Меню и коллекция всегда сверху. Фильтры и страницы — над полкой.<br>Клавиатура: Tab и Enter для выбора, Esc для меню. Звуки не нужны для прохождения.</p>`);back();
+  screen='help';open(`${heading('Насыпь. Смешай. Удивись!',true)}<ol class="help-steps"><li>Нажми на любые 2–4 разные вещи внизу. Они попадут в аппарат.</li><li>Нажми «Превратить!». Любая смесь даст чудо. Ничего не расходуется.</li><li>Нажми на чудо — оно оживёт! Все находки останутся в коллекции.</li></ol><p class="tiny-note">Чтобы убрать вещь, нажми на неё ещё раз. Можно и перетаскивать.<br>Tab и Enter — выбор, Esc — меню.</p>`);back();
 }
 function daily(){
   game.refreshDay();const order=game.order;screen='daily';
@@ -211,11 +211,11 @@ document.addEventListener('keydown',e=>{
 });
 document.addEventListener('visibilitychange',()=>{
   lastFrame=performance.now();clearDrag();
-  if(document.hidden){platform.stop();audio?.suspend();if(!opened)menu();save();}
+  if(document.hidden){platform.stop();audio?.suspend();save();}
   else{if(game.refreshDay())save();if(!opened){platform.start();audio?.resume();}}
 });
 window.addEventListener('pagehide',save);
-new ResizeObserver(entries=>{const next=entries[0].contentRect.width<850?6:8;if(next!==columns){columns=next;page=0;shelf();}}).observe(root);
+new ResizeObserver(entries=>{const next=entries[0].contentRect.width<850?5:6;if(next!==columns){columns=next;page=0;shelf();}}).observe(root);
 const canvas=$('#effects'),ctx=canvas.getContext('2d');
 function frame(now){
   const dt=Math.min(.05,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
@@ -238,4 +238,4 @@ function frame(now){
   }
   requestAnimationFrame(frame);
 }
-render();save();platform.ready();requestAnimationFrame(frame);if(!stored)welcome();else platform.start();
+render();save();platform.ready();requestAnimationFrame(frame);platform.start();
