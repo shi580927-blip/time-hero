@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="theme-color" content="#071b20"><meta name="description" content="Комната, которая запоминает тебя. Исследуй предметы, раскрывай тайны и создай своё созвездие. Атмосферная HTML5-игра."><title>Time Hero — Комната №0</title><link rel="icon" href="./assets/favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="./style.css"><link rel="preload" as="image" href="./assets/room.webp"></head>
+<body>
+ <main id="game" aria-label="Комната №0 — игра">
+  <div id="room" aria-hidden="true"><img src="./assets/room.webp" alt=""><div class="room-light"></div><div class="vignette"></div><div id="garden-growth"></div></div>
+  <canvas id="particles" aria-hidden="true"></canvas>
+  <header><a class="brand" href="./" aria-label="Time Hero, главная"><span class="brand-mark">◷</span><span>TIME HERO<small>MINTYBERRIES GAMES</small></span></a><div class="top-actions"><button id="journal" class="quiet">✧ <span>Коллекция</span> <b id="relic-count">0 / 12</b></button><button id="sound" class="icon-button" aria-label="Выключить звук">♫</button><button id="pause" class="icon-button" aria-label="Пауза">Ⅱ</button><button id="fullscreen" class="icon-button" aria-label="Полный экран">⛶</button></div></header>
+  <section class="story" aria-label="Текущая загадка"><p class="eyebrow" id="chapter-label">ПЕРВОЕ ВОСПОМИНАНИЕ</p><h1>Комната <i>№0</i></h1><p class="tagline">Она запомнит тебя.</p><div class="chapter-divider"><span></span><i>✧</i><span></span></div><h2 id="chapter-title"></h2><p id="story-text"></p><div class="clue-card"><span class="clue-tag">ЗАПИСКА ДЛЯ ТЕБЯ</span><p id="clue"></p></div><div id="sequence" aria-label="Последовательность"></div><div class="progress-line"><div id="progress-fill"></div></div><div class="story-footer"><span id="progress-label"></span><button id="hint" class="text-button">Нужен намёк?</button></div></section>
+  <section id="hotspots" aria-label="Предметы комнаты"></section>
+  <div id="whisper"><span class="whisper-star">✦</span><span id="whisper-text">Комната прислушивается к твоим шагам.</span></div>
+  <div id="feedback" role="status" aria-live="polite"></div>
+  <footer><div class="status-pills"><span id="time-state">◷ Рассвет</span><span id="color-state">◇ Янтарь</span><span id="season-state">❧ Весна</span></div><span class="control-tip">Нажимай на предметы <kbd>1–5</kbd></span><span class="save-status" id="save-status">Сохраняется на этом устройстве</span></footer>
+  <div id="flash" aria-hidden="true"></div>
+  <div id="overlay" class="overlay" hidden><section id="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title" tabindex="-1"></section></div>
+ </main>
+ <div class="rotate-tip">Для погружения поверни телефон горизонтально.<button id="dismiss-rotate">Играть так</button></div>
+ <noscript>Для игры необходимо включить JavaScript.</noscript>
+ <script type="module" src="./app.js"></script>
+</body></html>
