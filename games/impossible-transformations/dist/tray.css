@@ -1,8 +1,8 @@
 /* Five loose objects in a wooden tray; results use painted 3x3 atlases. */
 body{background:#dca47e}.backdrop{filter:brightness(1.05) saturate(1.08)}
 .machine-ring,.steam-puff{display:none!important}
-.creation{width:min(22cqw,278px);height:min(22cqw,278px);left:calc(50% - min(11cqw,139px));top:auto;bottom:40%;margin:0;border-radius:0;filter:drop-shadow(0 6px 6px #603c3540);transform-origin:50% 88%}
-.creation:hover{filter:drop-shadow(0 6px 6px #603c3540)}
+.creation{width:min(23.8cqw,300px);height:min(23.8cqw,300px);left:calc(50% - min(11.9cqw,150px));top:auto;bottom:40%;margin:0;border-radius:0;filter:drop-shadow(0 0 2px #fff3c3b3) drop-shadow(0 0 10px #ffd26b73) drop-shadow(0 6px 6px #603c3540);transform-origin:50% 88%}
+.creation:hover{filter:drop-shadow(0 0 2px #fff3c3b3) drop-shadow(0 0 10px #ffd26b73) drop-shadow(0 6px 6px #603c3540)}
 .creation .sprite,.creation .painted-art{width:100%;height:100%;animation:none;display:block}
 .painted-art{aspect-ratio:1;display:block;background-repeat:no-repeat;background-size:300% 300%;pointer-events:none;user-select:none;flex:none}
 #reveal-label{top:26%;left:5%;width:26%;padding:.9cqw 1.2cqw;border-width:2px;background:#ffedcce8;box-shadow:0 3px 0 #9c633c30}
@@ -29,7 +29,7 @@ body{background:#dca47e}.backdrop{filter:brightness(1.05) saturate(1.08)}
 @keyframes tray-pour{0%{transform:translateY(-7cqw) rotate(-18deg);opacity:0}65%{transform:translateY(.6cqw) rotate(6deg);opacity:1}100%{transform:none;opacity:1}}
 .reduce-motion .item-card{animation:none!important}
 @media(max-height:520px) and (orientation:landscape){
- .creation{width:22cqw;height:22cqw;max-width:170px;max-height:170px;left:calc(50% - min(11cqw,85px));bottom:45%}
+ .creation{width:23.8cqw;height:23.8cqw;max-width:184px;max-height:184px;left:calc(50% - min(11.9cqw,92px));bottom:45%}
  #ingredients{top:25%;height:23%;left:24%;right:24%}#ingredients .ingredient-slot{flex-basis:9cqw;width:9cqw;min-height:44px}.slot-name{display:none}
  .inventory{bottom:48px;height:25%;padding:2px 10px;border-width:6px;border-radius:26px 26px 22px 22px;left:7%;width:86%}
  .shelf{height:100%;min-height:0;gap:12px}.item-card .sprite{width:100%;min-width:0}.item-card>span:last-child{font-size:14px;padding:1px;min-height:16px}
@@ -49,3 +49,7 @@ body{background:#dca47e}.backdrop{filter:brightness(1.05) saturate(1.08)}
 @media(max-height:520px) and (orientation:landscape){.item-card,.item-card.selected,.item-card:hover{grid-template-rows:minmax(0,1fr) 18px}.item-card .sprite{width:auto;height:100%}}
 
 .has-result #next-tray{visibility:hidden}
+
+/* Individual decoded images avoid fetching a large atlas for one result. */
+.painted-art{background-size:contain;background-position:center}
+.mixing #ingredients .ingredient-slot{animation-duration:.5s}

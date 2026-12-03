@@ -14,8 +14,8 @@ test('every 2–4 item mixture in each five-item tray has its own painted result
   }
  }
  assert.equal(count,50);assert.equal(game.save.discovered.length,50);
- assert.equal(new Set(RECIPES.map(r=>`${r.image}:${r.cell}`)).size,50);
- for(const r of RECIPES){assert.ok(existsSync(new URL('../dist/'+r.image,import.meta.url)));assert.ok(r.cell>=0&&r.cell<=8);}
+ assert.equal(new Set(RECIPES.map(r=>r.image)).size,50);
+ for(const r of RECIPES){assert.ok(existsSync(new URL('../dist/'+r.image,import.meta.url)));}
 });
 test('no ingredients outside the tray or more than four selected items',()=>{
  const game=new Workshop();assert.equal(game.select('sock'),false);assert.equal(game.select('paint:teapot~train'),false);

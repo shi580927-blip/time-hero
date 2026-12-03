@@ -60,8 +60,7 @@ export const RECIPES = [
       "train"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 0,
+    "image": "./assets/results/workshop-00.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -74,8 +73,7 @@ export const RECIPES = [
       "cloud"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 1,
+    "image": "./assets/results/workshop-01.webp",
     "category": "creations",
     "act": "fly",
     "line": ""
@@ -88,8 +86,7 @@ export const RECIPES = [
       "cloud"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 2,
+    "image": "./assets/results/workshop-02.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -103,8 +100,7 @@ export const RECIPES = [
       "cloud"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 3,
+    "image": "./assets/results/workshop-03.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -117,8 +113,7 @@ export const RECIPES = [
       "umbrella"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 4,
+    "image": "./assets/results/workshop-04.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -131,8 +126,7 @@ export const RECIPES = [
       "umbrella"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 5,
+    "image": "./assets/results/workshop-05.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -146,8 +140,7 @@ export const RECIPES = [
       "umbrella"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 6,
+    "image": "./assets/results/workshop-06.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -160,8 +153,7 @@ export const RECIPES = [
       "umbrella"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 7,
+    "image": "./assets/results/workshop-07.webp",
     "category": "creations",
     "act": "fly",
     "line": ""
@@ -175,8 +167,7 @@ export const RECIPES = [
       "umbrella"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-0.webp",
-    "cell": 8,
+    "image": "./assets/results/workshop-08.webp",
     "category": "creations",
     "act": "fly",
     "line": ""
@@ -190,8 +181,7 @@ export const RECIPES = [
       "umbrella"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 0,
+    "image": "./assets/results/workshop-09.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -206,8 +196,7 @@ export const RECIPES = [
       "umbrella"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 1,
+    "image": "./assets/results/workshop-10.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -220,8 +209,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 2,
+    "image": "./assets/results/workshop-11.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -234,8 +222,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 3,
+    "image": "./assets/results/workshop-12.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -249,8 +236,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 4,
+    "image": "./assets/results/workshop-13.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -263,8 +249,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 5,
+    "image": "./assets/results/workshop-14.webp",
     "category": "creations",
     "act": "fly",
     "line": ""
@@ -278,8 +263,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 6,
+    "image": "./assets/results/workshop-15.webp",
     "category": "creations",
     "act": "fly",
     "line": ""
@@ -293,8 +277,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 7,
+    "image": "./assets/results/workshop-16.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -309,8 +292,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-1.webp",
-    "cell": 8,
+    "image": "./assets/results/workshop-17.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -323,8 +305,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-2.webp",
-    "cell": 0,
+    "image": "./assets/results/workshop-18.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -338,8 +319,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-2.webp",
-    "cell": 1,
+    "image": "./assets/results/workshop-19.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -353,8 +333,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-2.webp",
-    "cell": 2,
+    "image": "./assets/results/workshop-20.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -369,8 +348,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-2.webp",
-    "cell": 3,
+    "image": "./assets/results/workshop-21.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -384,8 +362,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-2.webp",
-    "cell": 4,
+    "image": "./assets/results/workshop-22.webp",
     "category": "creations",
     "act": "fly",
     "line": ""
@@ -400,8 +377,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-2.webp",
-    "cell": 5,
+    "image": "./assets/results/workshop-23.webp",
     "category": "creations",
     "act": "fly",
     "line": ""
@@ -416,8 +392,7 @@ export const RECIPES = [
       "cactus"
     ],
     "pack": "workshop",
-    "image": "./assets/painted/workshop-2.webp",
-    "cell": 6,
+    "image": "./assets/results/workshop-24.webp",
     "category": "creations",
     "act": "choo",
     "line": ""
@@ -430,8 +405,7 @@ export const RECIPES = [
       "clock"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 0,
+    "image": "./assets/results/dreams-00.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -444,8 +418,7 @@ export const RECIPES = [
       "moon"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 1,
+    "image": "./assets/results/dreams-01.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -458,8 +431,7 @@ export const RECIPES = [
       "moon"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 2,
+    "image": "./assets/results/dreams-02.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -473,8 +445,7 @@ export const RECIPES = [
       "moon"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 3,
+    "image": "./assets/results/dreams-03.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -487,8 +458,7 @@ export const RECIPES = [
       "book"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 4,
+    "image": "./assets/results/dreams-04.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -501,8 +471,7 @@ export const RECIPES = [
       "book"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 5,
+    "image": "./assets/results/dreams-05.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -516,8 +485,7 @@ export const RECIPES = [
       "book"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 6,
+    "image": "./assets/results/dreams-06.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -530,8 +498,7 @@ export const RECIPES = [
       "book"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 7,
+    "image": "./assets/results/dreams-07.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -545,8 +512,7 @@ export const RECIPES = [
       "book"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-0.webp",
-    "cell": 8,
+    "image": "./assets/results/dreams-08.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -560,8 +526,7 @@ export const RECIPES = [
       "book"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 0,
+    "image": "./assets/results/dreams-09.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -576,8 +541,7 @@ export const RECIPES = [
       "book"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 1,
+    "image": "./assets/results/dreams-10.webp",
     "category": "creations",
     "act": "wobble",
     "line": ""
@@ -590,8 +554,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 2,
+    "image": "./assets/results/dreams-11.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -604,8 +567,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 3,
+    "image": "./assets/results/dreams-12.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -619,8 +581,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 4,
+    "image": "./assets/results/dreams-13.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -633,8 +594,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 5,
+    "image": "./assets/results/dreams-14.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -648,8 +608,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 6,
+    "image": "./assets/results/dreams-15.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -663,8 +622,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 7,
+    "image": "./assets/results/dreams-16.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -679,8 +637,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-1.webp",
-    "cell": 8,
+    "image": "./assets/results/dreams-17.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -693,8 +650,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-2.webp",
-    "cell": 0,
+    "image": "./assets/results/dreams-18.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -708,8 +664,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-2.webp",
-    "cell": 1,
+    "image": "./assets/results/dreams-19.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -723,8 +678,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-2.webp",
-    "cell": 2,
+    "image": "./assets/results/dreams-20.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -739,8 +693,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-2.webp",
-    "cell": 3,
+    "image": "./assets/results/dreams-21.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -754,8 +707,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-2.webp",
-    "cell": 4,
+    "image": "./assets/results/dreams-22.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -770,8 +722,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-2.webp",
-    "cell": 5,
+    "image": "./assets/results/dreams-23.webp",
     "category": "creations",
     "act": "swim",
     "line": ""
@@ -786,8 +737,7 @@ export const RECIPES = [
       "fish"
     ],
     "pack": "dreams",
-    "image": "./assets/painted/dreams-2.webp",
-    "cell": 6,
+    "image": "./assets/results/dreams-24.webp",
     "category": "creations",
     "act": "swim",
     "line": ""

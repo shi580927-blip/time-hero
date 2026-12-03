@@ -1,4 +1,5 @@
-import {RECIPES,ITEMS,PACKS} from './content.js';
+import {RECIPES,ITEMS,PACKS,RECIPE_MAP,pairKey} from './content.js';
+import {createImageLoader} from './image-loader.js';
 import {Workshop} from './engine.js';
 import {createPlatform} from './platform.js';
 
@@ -14,21 +15,21 @@ const icon=name=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" str
 $('#menu-open').innerHTML=icon('menu');$('#fullscreen').innerHTML=icon('full');
 function sprite(id,htmlId=''){
  const i=ITEMS[id];if(!i)return '';
- if(i.image)return `<span ${htmlId?`id="${htmlId}"`:''} class="painted-art" style="background-image:url('${i.image}');background-position:${i.cell%3/2*100}% ${Math.floor(i.cell/3)/2*100}%" aria-hidden="true"></span>`;
+ if(i.image)return `<span ${htmlId?`id="${htmlId}"`:''} class="painted-art" style="background-image:url('${i.image}')" aria-hidden="true"></span>`;
  const rows=i.atlas?4:3;
  return `<span ${htmlId?`id="${htmlId}"`:''} class="sprite ${i.atlas?'result':''}" style="--sx:${i.index%4/3*100}%;--sy:${Math.floor(i.index/4)/(rows-1)*100}%" aria-hidden="true"></span>`;
 }
-let assetsReady=false,changingTray=false;
-const packLoads=new Map();
-function loadPack(pack){
- if(!packLoads.has(pack.id))packLoads.set(pack.id,Promise.all([...new Set(RECIPES.filter(r=>r.pack===pack.id).map(r=>r.image))].map(src=>new Promise((resolve,reject)=>{
-  const img=new Image();img.onload=()=>resolve();img.onerror=()=>reject(new Error('Не удалось загрузить картинки'));img.src=src;
- }))).catch(error=>{packLoads.delete(pack.id);throw error;}));
- return packLoads.get(pack.id);
+let assetsReady=false,changingTray=false,mixImageReady=false;
+const imageLoader=createImageLoader();
+function loadPack(){return imageLoader.load('./assets/ingredients.webp');}
+function loadResult(item){return imageLoader.load(item.image??'./assets/creations.webp');}
+function prefetchResults(){
+ const current=RECIPES.filter(r=>r.pack===game.pack.id),next=RECIPES.filter(r=>r.pack===game.nextPack.id);
+ imageLoader.prefetch([...current,...next].map(r=>r.image));
 }
 async function readyTray(){
  assetsReady=false;render();
- try{await loadPack(game.pack);assetsReady=true;render();root.classList.add('tray-drop');loadPack(game.nextPack).catch(()=>{});}
+ try{await Promise.all([loadPack(),...(ITEMS[result]?[loadResult(ITEMS[result])]:[])]);assetsReady=true;render();root.classList.add('tray-drop');prefetchResults();}
  catch{toast('Картинки не загрузились. Нажми «Повторить загрузку».');$('#next-tray').disabled=false;$('#next-tray').textContent='Повторить загрузку';}
 }
 async function nextTray(){
@@ -38,7 +39,7 @@ async function nextTray(){
  try{
   await loadPack(game.nextPack);game.nextTray();result=null;changingTray=false;
   render();save();root.classList.remove('tray-drop');void root.offsetWidth;root.classList.add('tray-drop');
-  sound(540,.25);loadPack(game.nextPack).catch(()=>{});
+  sound(540,.25);
  }catch{changingTray=false;render();toast('Новый набор не загрузился. Этот поддон остаётся.');}
 }
 const motion=()=>game.save.settings.motion&&!reduced;
@@ -100,14 +101,22 @@ function choose(id,n){
   root.classList.remove('tray-drop');
   if(opened||!assetsReady||changingTray)return;
   if(!game.select(id,n)){if(!game.busy)toast('В аппарате уже 4 вещи. Нажми на одну, чтобы убрать.');return;}
-  result=null;newItems.delete(id);render();sound(420+ITEMS[id].index*24,.16);
+  result=null;newItems.delete(id);render();const predicted=RECIPE_MAP.get(pairKey(game.selected));if(predicted)loadResult(predicted).catch(()=>{});sound(420+ITEMS[id].index*24,.16);
 }
 function perform(){
   if(!result||opened||game.busy)return;
   const el=$('#creation'),item=ITEMS[result];clearTimeout(actTimer);el.classList.remove('acting');void el.offsetWidth;el.classList.add('acting');
   actTimer=setTimeout(()=>el.classList.remove('acting'),2100);sound(item.act==='sleep'?262:item.act==='choo'?392:640,.45);burst(18,item.act==='rain'?'rain':item.act==='bloom'?'flower':'stars');
 }
-function mix(){if(result&&!game.selected.length){nextTray();return;}if(!assetsReady||changingTray||!game.begin())return;elapsed=0;result=null;root.classList.remove('reveal');root.classList.add('mixing');render();sound(220,.45);}
+function mix(){
+ if(result&&!game.selected.length){nextTray();return;}
+ if(!assetsReady||changingTray)return;
+ const input=game.begin();if(!input)return;
+ elapsed=0;mixImageReady=false;result=null;root.classList.remove('reveal');root.classList.add('mixing');render();sound(220,.35);
+ loadResult(RECIPE_MAP.get(pairKey(input))).then(()=>{mixImageReady=true;}).catch(()=>{
+  game.cancel();root.classList.remove('mixing');elapsed=0;render();toast('Рисунок не загрузился. Нажми «Превратить!» ещё раз.');
+ });
+}
 function finish(){
   const outcome=game.finish();root.classList.remove('mixing');elapsed=0;game.clear();
   if(outcome.kind==='creation'){
@@ -167,7 +176,7 @@ async function prepare(recipe){
  if(game.busy||changingTray)return;
  if(!recipe.pack){toast('Этот состав сохранён из прежней версии.');return;}
  changingTray=true;
- try{await loadPack(PACKS.find(p=>p.id===recipe.pack));if(game.busy)return;game.usePack(recipe.pack);closeDialog();game.clear();recipe.pair.forEach(id=>game.select(id));result=null;assetsReady=true;}
+ try{await Promise.all([loadPack(),loadResult(recipe)]);if(game.busy)return;game.usePack(recipe.pack);closeDialog();game.clear();recipe.pair.forEach(id=>game.select(id));result=null;assetsReady=true;}
  catch{toast('Картинки не загрузились. Попробуй ещё раз.');}
  finally{changingTray=false;render();save();}
 }
@@ -188,10 +197,10 @@ function collectionCards(){
     const known=game.save.discovered.includes(r.id),available=Boolean(r.pack);
     return `<button class="collection-card ${known?'':'locked'}" data-discovery="${r.id}" aria-label="${known?r.name:'Неоткрытое чудо, показать подсказку'}">${known?sprite(r.id):'<span class="mystery">?</span>'}${game.save.favorites.includes(r.id)?'<span class="heart-tag">♥</span>':''}<span>${known?r.name:'Ещё одно чудо'}</span><small>${known?'Нажми, чтобы оживить':available?'Уже можно найти':'Сначала найди другие'}</small></button>`;
   }).join(''):'<p class="dialog-copy">Здесь будут твои чудеса. Смешай любые 2–4 вещи!</p>';
-  for(const el of dialog.querySelectorAll('[data-discovery]'))el.onclick=()=>{
+  for(const el of dialog.querySelectorAll('[data-discovery]'))el.onclick=async()=>{
     const id=el.dataset.discovery;
     if(game.busy){toast('Сначала закончим текущее превращение.');return;}
-    if(game.save.discovered.includes(id)){result=id;closeDialog();creation();$('#reveal-kicker').textContent='ИЗ ТВОЕЙ КОЛЛЕКЦИИ';perform();}
+    if(game.save.discovered.includes(id)){el.disabled=true;el.setAttribute('aria-busy','true');try{await loadResult(ITEMS[id]);result=id;closeDialog();creation();$('#reveal-kicker').textContent='ИЗ ТВОЕЙ КОЛЛЕКЦИИ';perform();}catch{el.disabled=false;el.removeAttribute('aria-busy');el.querySelector('small').textContent='Не загрузилось. Нажми ещё раз.';}}
     else toast(ITEMS[id].pair.every(i=>game.available.includes(i))?ITEMS[id].hint:'Сначала найди другие чудеса — появятся новые вещи.',4500);
   };
 }
@@ -235,7 +244,7 @@ const canvas=$('#effects'),ctx=canvas.getContext('2d');
 function frame(now){
   const dt=Math.min(.05,Math.max(0,(now-lastFrame)/1000));lastFrame=now;
   if(!document.hidden){
-    if(game.busy&&!opened){elapsed+=dt;if(elapsed>=(motion()?1.15:.3))finish();}
+    if(game.busy&&!opened){elapsed+=dt;if(elapsed>=(motion()?.55:.15)){if(mixImageReady)finish();else $('#mix').textContent='Загружаем рисунок…';}}
     if(game.refreshDay())save();const rect=canvas.getBoundingClientRect(),dpr=Math.min(devicePixelRatio,2);
     if(canvas.width!==Math.round(rect.width*dpr)||canvas.height!==Math.round(rect.height*dpr)){canvas.width=Math.round(rect.width*dpr);canvas.height=Math.round(rect.height*dpr);}
     ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,rect.width,rect.height);
