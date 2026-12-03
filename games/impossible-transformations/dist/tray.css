@@ -1,0 +1,51 @@
+/* Five loose objects in a wooden tray; results use painted 3x3 atlases. */
+body{background:#dca47e}.backdrop{filter:brightness(1.05) saturate(1.08)}
+.machine-ring,.steam-puff{display:none!important}
+.creation{width:min(22cqw,278px);height:min(22cqw,278px);left:calc(50% - min(11cqw,139px));top:auto;bottom:40%;margin:0;border-radius:0;filter:drop-shadow(0 6px 6px #603c3540);transform-origin:50% 88%}
+.creation:hover{filter:drop-shadow(0 6px 6px #603c3540)}
+.creation .sprite,.creation .painted-art{width:100%;height:100%;animation:none;display:block}
+.painted-art{aspect-ratio:1;display:block;background-repeat:no-repeat;background-size:300% 300%;pointer-events:none;user-select:none;flex:none}
+#reveal-label{top:26%;left:5%;width:26%;padding:.9cqw 1.2cqw;border-width:2px;background:#ffedcce8;box-shadow:0 3px 0 #9c633c30}
+#creation-name{font-size:clamp(22px,2.1cqw,35px)}#creation-line{display:none}
+#result-actions{right:7%;top:32%}#use-creation{display:none}
+#empty-stage{top:27%;left:37%;width:26%;padding:1cqw;background:#fff0d6df}#empty-stage .idle-spark{font-size:3cqw}
+#ingredients{inset:23% 26% auto;height:25%;gap:.3cqw}#ingredients .ingredient-slot{flex-basis:10cqw;width:10cqw;max-width:23%;background:none;border:0;box-shadow:none}.slot-name{font-size:clamp(14px,1cqw,18px)}
+.action-bar{bottom:29%;gap:1cqw}.mix-button{min-width:28cqw;min-height:44px;font-size:clamp(16px,1.4cqw,24px);height:4cqw}
+.text-action{left:16%;font-size:clamp(13px,1cqw,17px);padding:.5cqw .8cqw;background:#fff0d6df}
+.inventory{left:7%;bottom:46px;width:86%;height:22%;min-height:0;border:1cqw solid #d69a60;border-top-color:#f8cc94;border-bottom-color:#b57440;border-radius:4cqw 4cqw 3cqw 3cqw;padding:.7cqw 2cqw .3cqw;background:repeating-linear-gradient(2deg,#b77c4a12 0 2px,transparent 3px 10px),linear-gradient(#b87549,#e6b987 38%,#eac196);box-shadow:inset 0 10px 13px #75452469,inset 0 -3px 6px #ffe2b266,0 6px 0 #965a37,0 10px 10px #6c403537;overflow:visible}
+.shelf{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:100%;min-height:0;gap:2.3cqw;align-items:end}
+.item-card,.item-card.selected,.item-card:hover{position:relative;background:transparent;border:0;border-radius:0;box-shadow:none;padding:0;overflow:visible;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;transform:none;filter:none;opacity:1}
+.item-card:before{content:'';position:absolute;left:8%;right:8%;height:8%;bottom:20%;border-radius:50%;background:#7d452b35;filter:blur(4px);z-index:-1}
+.item-card .sprite{width:100%;max-width:100%;min-width:0;height:100%;min-height:0;flex:1;filter:drop-shadow(0 4px 2px #593b3233);transform:rotate(var(--tilt));transition:transform .18s,filter .18s}
+.item-card:hover:enabled .sprite{transform:translateY(-.6cqw) rotate(0)}
+.item-card>span:last-child,.item-card.selected>span:last-child{width:auto;min-height:0;background:none;color:#542a46;font-size:clamp(14px,1.2cqw,21px);line-height:1.15;padding:.15cqw .4cqw;border:0;text-shadow:0 1px 2px #ffe5b5;font-weight:800;white-space:nowrap;overflow:visible}
+.item-card.selected .sprite{transform:translateY(-1cqw) rotate(0);filter:drop-shadow(0 0 5px #fff3aa) drop-shadow(0 5px 3px #8b5b28)}
+.item-card.selected:after{right:10%;top:0;width:22px;height:22px;box-shadow:0 2px 3px #61363155}.item-card:disabled{opacity:.55}
+.tray-controls{position:absolute;bottom:0;left:9%;right:8%;height:44px;z-index:9;display:flex;align-items:center;justify-content:space-between;gap:1cqw}
+#pair-status{font-size:clamp(12px,.95cqw,16px);text-align:left;color:#5e2a50;text-shadow:0 1px 2px #f8d3ad;flex:1;max-width:none}
+#next-tray{min-height:44px;padding:.3cqw 1.2cqw;font-size:clamp(14px,1cqw,18px);background:#ffe5a6;border:2px solid #fff0c8;box-shadow:0 3px 0 #a96a42}
+.collection-card>.painted-art{width:9cqw;height:9cqw;max-width:130px;max-height:130px}.recipe-row>.painted-art{width:5cqw;height:5cqw;min-width:48px;min-height:48px}
+.tray-drop .item-card{animation:tray-pour .6s cubic-bezier(.2,.8,.25,1.15) var(--drop-delay) both}
+@keyframes tray-pour{0%{transform:translateY(-7cqw) rotate(-18deg);opacity:0}65%{transform:translateY(.6cqw) rotate(6deg);opacity:1}100%{transform:none;opacity:1}}
+.reduce-motion .item-card{animation:none!important}
+@media(max-height:520px) and (orientation:landscape){
+ .creation{width:22cqw;height:22cqw;max-width:170px;max-height:170px;left:calc(50% - min(11cqw,85px));bottom:45%}
+ #ingredients{top:25%;height:23%;left:24%;right:24%}#ingredients .ingredient-slot{flex-basis:9cqw;width:9cqw;min-height:44px}.slot-name{display:none}
+ .inventory{bottom:48px;height:25%;padding:2px 10px;border-width:6px;border-radius:26px 26px 22px 22px;left:7%;width:86%}
+ .shelf{height:100%;min-height:0;gap:12px}.item-card .sprite{width:100%;min-width:0}.item-card>span:last-child{font-size:14px;padding:1px;min-height:16px}
+ .action-bar{bottom:38%;height:44px}.mix-button{height:44px;min-width:210px;font-size:16px}.text-action{left:5%;min-height:44px;font-size:12px;padding:5px 8px}
+ .tray-controls{left:8%;right:8%}#pair-status{display:block;font-size:12px;line-height:1.1}#next-tray{font-size:13px;min-height:44px;padding:5px 10px}
+ #reveal-label{top:29%;left:3%;width:29%;padding:6px 9px}#creation-name{font-size:19px}#result-actions{top:29%;right:7%;width:auto}
+ #empty-stage{top:25%;padding:5px}#empty-stage>span{font-size:19px}#empty-stage small{font-size:12px}#empty-stage .idle-spark{display:none}
+ .collection-card>.painted-art{width:70px;height:70px}.recipe-row>.painted-art{width:48px;height:48px}
+}
+@media(orientation:portrait){.modal .collection-card>.painted-art{width:94px;height:94px}}
+/* Explicit grid rows keep square ingredient sprites inside the tray. */
+.shelf{grid-template-rows:minmax(0,1fr)}
+.item-card,.item-card.selected,.item-card:hover{display:grid;grid-template-rows:minmax(0,1fr) 24px;place-items:center;min-height:0;max-height:100%}
+.item-card .sprite{height:100%;width:auto;aspect-ratio:1;min-height:0;max-width:100%;flex:none}
+.item-card>span:last-child{align-self:center}
+#pair-status{background:#f6d5aaeb;padding:4px 10px;border-radius:12px;color:#58244f;text-shadow:none}
+@media(max-height:520px) and (orientation:landscape){.item-card,.item-card.selected,.item-card:hover{grid-template-rows:minmax(0,1fr) 18px}.item-card .sprite{width:auto;height:100%}}
+
+.has-result #next-tray{visibility:hidden}

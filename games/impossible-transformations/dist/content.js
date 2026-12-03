@@ -7,7 +7,7 @@ export const BASE = [
   ['bulb','Лампочка','things',6],['key','Ключ','things',6]
 ].map(([id,name,category,gate],index)=>({id,name,category,gate,index}));
 
-export const RECIPES = [
+export const LEGACY_RECIPES = [
   ['teapot-train','Чайниковоз',['teapot','train'],'choo','Чай отправляется с первой платформы!','Один кипит, другой пыхтит. Им точно по пути.'],
   ['rainbrella','Тучезонт',['cloud','umbrella'],'rain','Сам себе дождик. Сам себе крыша.','А что, если дождь и его укрытие станут одним?'],
   ['cozy-cactus','Уютный колючкин',['sock','cactus'],'bounce','Колючий снаружи. В носочке внутри.','Кому-нибудь колючему тоже нужны тёплые ноги.'],
@@ -26,26 +26,781 @@ export const RECIPES = [
   ['moon-express','Полуночный экспресс',['teapot','train','cloud','moon'],'choo','Билеты проверяет Большая Медведица.','Чайник, паровоз, облако и Луна.']
 ].map(([id,name,pair,act,line,hint],index)=>({id,name,pair,act,line,hint,index,category:'creations',atlas:'creations'}));
 
-const FIXED_ITEMS=Object.fromEntries([...BASE,...RECIPES].map(item=>[item.id,item]));
-const BODY_ORDER=['teapot','train','cactus','fish','book','clock','umbrella','sock','bulb','key','moon','cloud'];
-const PREFIX={teapot:'Чайно',train:'Паро',cloud:'Облако',umbrella:'Зонто',sock:'Носко',cactus:'Какту',clock:'Тик',moon:'Луно',book:'Книго',fish:'Рыбо',bulb:'Свето',key:'Ключе'};
-const BODY_NAME={teapot:'чайник',train:'паровоз',cloud:'облачко',umbrella:'зонт',sock:'носок',cactus:'кактус',clock:'будильник',moon:'луна',book:'книга',fish:'рыбка',bulb:'лампа',key:'ключик'};
-export function blendItem(id){
-  if(typeof id!=='string'||!id.startsWith('blend:'))return null;
-  const pair=id.slice(6).split('~');
-  if(pair.length<2||pair.length>4||new Set(pair).size!==pair.length||!pair.every(key=>BASE.some(i=>i.id===key)))return null;
-  if(id!==`blend:${[...pair].sort().join('~')}`)return null;
-  const body=BODY_ORDER.find(key=>pair.includes(key)),parts=[body,...pair.filter(key=>key!==body)];
-  const name=PREFIX[parts[1]]+BODY_NAME[body];
-  return {id,name,pair,parts,body,hybrid:true,category:'creations',act:pair.includes('train')?'choo':pair.includes('fish')?'swim':pair.includes('cloud')?'fly':'bounce',line:'Вот это смесь! Нажми на неё — она оживёт.'};
-}
-export const ITEMS=new Proxy(FIXED_ITEMS,{get(target,key){return Object.hasOwn(target,key)?target[key]:blendItem(key);}});
+
+export const PACKS = [
+  {
+    "id": "workshop",
+    "name": "Чайная мастерская",
+    "items": [
+      "teapot",
+      "train",
+      "cloud",
+      "umbrella",
+      "cactus"
+    ]
+  },
+  {
+    "id": "dreams",
+    "name": "Сонные истории",
+    "items": [
+      "sock",
+      "clock",
+      "moon",
+      "book",
+      "fish"
+    ]
+  }
+];
+export const RECIPES = [
+  {
+    "id": "paint:teapot~train",
+    "name": "Чайниковоз",
+    "pair": [
+      "teapot",
+      "train"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 0,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cloud~teapot",
+    "name": "Чайная погода",
+    "pair": [
+      "teapot",
+      "cloud"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 1,
+    "category": "creations",
+    "act": "fly",
+    "line": ""
+  },
+  {
+    "id": "paint:cloud~train",
+    "name": "Облачный экспресс",
+    "pair": [
+      "train",
+      "cloud"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 2,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cloud~teapot~train",
+    "name": "Облакочайный экспресс",
+    "pair": [
+      "teapot",
+      "train",
+      "cloud"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 3,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:teapot~umbrella",
+    "name": "Зонточайник",
+    "pair": [
+      "teapot",
+      "umbrella"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 4,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:train~umbrella",
+    "name": "Зонтолокомотив",
+    "pair": [
+      "train",
+      "umbrella"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 5,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:teapot~train~umbrella",
+    "name": "Чайный дождевоз",
+    "pair": [
+      "teapot",
+      "train",
+      "umbrella"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 6,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cloud~umbrella",
+    "name": "Тучезонт",
+    "pair": [
+      "cloud",
+      "umbrella"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 7,
+    "category": "creations",
+    "act": "fly",
+    "line": ""
+  },
+  {
+    "id": "paint:cloud~teapot~umbrella",
+    "name": "Чай под дождём",
+    "pair": [
+      "teapot",
+      "cloud",
+      "umbrella"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-0.webp",
+    "cell": 8,
+    "category": "creations",
+    "act": "fly",
+    "line": ""
+  },
+  {
+    "id": "paint:cloud~train~umbrella",
+    "name": "Дождевой экспресс",
+    "pair": [
+      "train",
+      "cloud",
+      "umbrella"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 0,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cloud~teapot~train~umbrella",
+    "name": "Чайный небоплав",
+    "pair": [
+      "teapot",
+      "train",
+      "cloud",
+      "umbrella"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 1,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~teapot",
+    "name": "Какточайник",
+    "pair": [
+      "teapot",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 2,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~train",
+    "name": "Колючий паровоз",
+    "pair": [
+      "train",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 3,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~teapot~train",
+    "name": "Чайноколючий экспресс",
+    "pair": [
+      "teapot",
+      "train",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 4,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~cloud",
+    "name": "Облачный сад",
+    "pair": [
+      "cloud",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 5,
+    "category": "creations",
+    "act": "fly",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~cloud~teapot",
+    "name": "Чайный садовник",
+    "pair": [
+      "teapot",
+      "cloud",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 6,
+    "category": "creations",
+    "act": "fly",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~cloud~train",
+    "name": "Небесный садовоз",
+    "pair": [
+      "train",
+      "cloud",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 7,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~cloud~teapot~train",
+    "name": "Чайная оранжерея",
+    "pair": [
+      "teapot",
+      "train",
+      "cloud",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-1.webp",
+    "cell": 8,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~umbrella",
+    "name": "Кактозонт",
+    "pair": [
+      "umbrella",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-2.webp",
+    "cell": 0,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~teapot~umbrella",
+    "name": "Колючий зонточай",
+    "pair": [
+      "teapot",
+      "umbrella",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-2.webp",
+    "cell": 1,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~train~umbrella",
+    "name": "Садовый дождевоз",
+    "pair": [
+      "train",
+      "umbrella",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-2.webp",
+    "cell": 2,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~teapot~train~umbrella",
+    "name": "Цветущий чаевоз",
+    "pair": [
+      "teapot",
+      "train",
+      "umbrella",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-2.webp",
+    "cell": 3,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~cloud~umbrella",
+    "name": "Сад под облаками",
+    "pair": [
+      "cloud",
+      "umbrella",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-2.webp",
+    "cell": 4,
+    "category": "creations",
+    "act": "fly",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~cloud~teapot~umbrella",
+    "name": "Небесный чайный сад",
+    "pair": [
+      "teapot",
+      "cloud",
+      "umbrella",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-2.webp",
+    "cell": 5,
+    "category": "creations",
+    "act": "fly",
+    "line": ""
+  },
+  {
+    "id": "paint:cactus~cloud~train~umbrella",
+    "name": "Облачный кактусовоз",
+    "pair": [
+      "train",
+      "cloud",
+      "umbrella",
+      "cactus"
+    ],
+    "pack": "workshop",
+    "image": "./assets/painted/workshop-2.webp",
+    "cell": 6,
+    "category": "creations",
+    "act": "choo",
+    "line": ""
+  },
+  {
+    "id": "paint:clock~sock",
+    "name": "Тик-носок",
+    "pair": [
+      "sock",
+      "clock"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 0,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:moon~sock",
+    "name": "Лунный носочек",
+    "pair": [
+      "sock",
+      "moon"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 1,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:clock~moon",
+    "name": "Лунобудильник",
+    "pair": [
+      "clock",
+      "moon"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 2,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:clock~moon~sock",
+    "name": "Сонный тик-носок",
+    "pair": [
+      "sock",
+      "clock",
+      "moon"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 3,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:book~sock",
+    "name": "Носкокнига",
+    "pair": [
+      "sock",
+      "book"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 4,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:book~clock",
+    "name": "Времятом",
+    "pair": [
+      "clock",
+      "book"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 5,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:book~clock~sock",
+    "name": "Тёплый времятом",
+    "pair": [
+      "sock",
+      "clock",
+      "book"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 6,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:book~moon",
+    "name": "Лунная сказка",
+    "pair": [
+      "moon",
+      "book"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 7,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:book~moon~sock",
+    "name": "Уютная лунная сказка",
+    "pair": [
+      "sock",
+      "moon",
+      "book"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-0.webp",
+    "cell": 8,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:book~clock~moon",
+    "name": "Полуночный сказочник",
+    "pair": [
+      "clock",
+      "moon",
+      "book"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 0,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:book~clock~moon~sock",
+    "name": "Сонный хранитель сказок",
+    "pair": [
+      "sock",
+      "clock",
+      "moon",
+      "book"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 1,
+    "category": "creations",
+    "act": "wobble",
+    "line": ""
+  },
+  {
+    "id": "paint:fish~sock",
+    "name": "Тёплая рыбка",
+    "pair": [
+      "sock",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 2,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:clock~fish",
+    "name": "Тик-рыбка",
+    "pair": [
+      "clock",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 3,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:clock~fish~sock",
+    "name": "Рыбка-будильносок",
+    "pair": [
+      "sock",
+      "clock",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 4,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:fish~moon",
+    "name": "Золотая луноплавка",
+    "pair": [
+      "moon",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 5,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:fish~moon~sock",
+    "name": "Сонная лунорыбка",
+    "pair": [
+      "sock",
+      "moon",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 6,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:clock~fish~moon",
+    "name": "Лунный рыбобудильник",
+    "pair": [
+      "clock",
+      "moon",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 7,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:clock~fish~moon~sock",
+    "name": "Уютный луноплав",
+    "pair": [
+      "sock",
+      "clock",
+      "moon",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-1.webp",
+    "cell": 8,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:book~fish",
+    "name": "Рыбопись",
+    "pair": [
+      "book",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-2.webp",
+    "cell": 0,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:book~fish~sock",
+    "name": "Уютная рыбопись",
+    "pair": [
+      "sock",
+      "book",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-2.webp",
+    "cell": 1,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:book~clock~fish",
+    "name": "Рыбный летописец",
+    "pair": [
+      "clock",
+      "book",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-2.webp",
+    "cell": 2,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:book~clock~fish~sock",
+    "name": "Тёплый рыбохронограф",
+    "pair": [
+      "sock",
+      "clock",
+      "book",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-2.webp",
+    "cell": 3,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:book~fish~moon",
+    "name": "Лунная рыбопись",
+    "pair": [
+      "moon",
+      "book",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-2.webp",
+    "cell": 4,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:book~fish~moon~sock",
+    "name": "Сонная рыбная сказка",
+    "pair": [
+      "sock",
+      "moon",
+      "book",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-2.webp",
+    "cell": 5,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  },
+  {
+    "id": "paint:book~clock~fish~moon",
+    "name": "Лунный рыбохронограф",
+    "pair": [
+      "clock",
+      "moon",
+      "book",
+      "fish"
+    ],
+    "pack": "dreams",
+    "image": "./assets/painted/dreams-2.webp",
+    "cell": 6,
+    "category": "creations",
+    "act": "swim",
+    "line": ""
+  }
+];
 export const pairKey=pair=>[...pair].sort().join('|');
 export const RECIPE_MAP=new Map(RECIPES.map(recipe=>[pairKey(recipe.pair),recipe]));
-export function localDay(date=new Date()){
-  return `${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`;
+export const ITEMS=Object.assign(Object.create(null),Object.fromEntries([...BASE,...LEGACY_RECIPES,...RECIPES].map(item=>[item.id,item])));
+export function canonicalDiscovery(id){
+ if(typeof id!=='string')return null;
+ if(id.startsWith('blend:'))return RECIPE_MAP.get(pairKey(id.slice(6).split('~')))?.id??null;
+ const item=ITEMS[id];if(item?.category!=='creations')return null;
+ return RECIPE_MAP.get(pairKey(item.pair))?.id??item.id;
 }
-export function dailyOrder(day=localDay()){
-  const hash=Array.from(day).reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
-  return ['teapot-train','rainbrella'][hash%2];
-}
+export function localDay(date=new Date()){return date.toISOString().slice(0,10);}
+export function dailyOrder(){return 'teapot-train';}
